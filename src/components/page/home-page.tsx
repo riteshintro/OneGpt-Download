@@ -1,256 +1,427 @@
 'use client';
+import React, { useState, useEffect, useRef } from 'react';
+import { 
+  Sun, 
+  Moon, 
+  Play, 
+  Pause, 
+  ChevronLeft, 
+  ChevronRight, 
+  ArrowUpRight, 
+  Twitter, 
+  Github, 
+  Linkedin, 
+  Mail,
+  Download,
+  Monitor,
+  Calendar,
+  Check,
+  Terminal
+} from 'lucide-react';
 
-import Image from 'next/image';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
-import { Button } from '@/components/ui/button';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Bug, CheckCircle, Cpu, Download, Zap } from 'lucide-react';
-import Link from 'next/link';
-
-const downloads = [
-  {
-    version: '1.2.5',
-    date: '2024-07-21',
-    description: 'Latest stable release with performance improvements.',
-    notes: [
-      {
-        icon: Zap,
-        text: 'Improved startup time by 15%.',
-      },
-      {
-        icon: Bug,
-        text: 'Fixed a critical bug in the rendering engine.',
-      },
-      {
-        icon: CheckCircle,
-        text: 'Added support for new model integrations.',
-      },
-    ],
-    link: '#',
-  },
-  {
-    version: '1.2.4',
-    date: '2024-06-15',
-    description: 'Minor bug fixes and stability enhancements.',
-    notes: [
-      {
-        icon: Bug,
-        text: 'Resolved an issue with memory leaks on long sessions.',
-      },
-      {
-        icon: CheckCircle,
-        text: 'UI tweaks for better accessibility.',
-      },
-    ],
-    link: '#',
-  },
-  {
-    version: '1.2.0',
-    date: '2024-05-01',
-    description: 'Major feature update with a redesigned UI.',
-    notes: [
-      {
-        icon: Zap,
-        text: 'Introduced a brand new user interface.',
-      },
-      {
-        icon: CheckCircle,
-        text: 'Added project management capabilities.',
-      },
-    ],
-    link: '#',
-  },
-];
-
-export default function HomePage() {
-  return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <Header />
-      <main className="flex-1">
-        <HeroSection />
-        <ImageSlideshow />
-        <DownloadList />
-      </main>
-      <Footer />
-    </div>
-  );
-}
-
-function Header() {
-  return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 max-w-screen-2xl items-center">
-        <div className="mr-4 flex">
-          <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Cpu className="h-6 w-6 text-primary" />
-            <span className="font-bold">OneGPT</span>
-          </Link>
+const NavBar = ({ isDark, toggleTheme }) => (
+  <nav className="fixed w-full z-50 top-0 start-0 border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md transition-colors duration-300">
+    <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+      <a href="#" className="flex items-center space-x-3 rtl:space-x-reverse">
+        <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-500/30">
+          1
         </div>
-        <div className="flex flex-1 items-center justify-end">
-          <Button asChild>
-            <Link href="#downloads">
-              <Download className="mr-2 h-4 w-4" />
-              Download
-            </Link>
-          </Button>
-        </div>
-      </div>
-    </header>
-  );
-}
-
-function HeroSection() {
-  return (
-    <section className="relative h-[60vh] w-full md:h-[80vh]">
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="h-full w-full object-cover"
-          poster="https://picsum.photos/seed/onegpt-vid-poster/1920/1080"
-          data-ai-hint="abstract animation"
+        <span className="self-center text-2xl font-semibold whitespace-nowrap text-slate-900 dark:text-white tracking-tight">OneGPT</span>
+      </a>
+      <div className="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse items-center gap-4">
+        <button 
+          onClick={toggleTheme}
+          className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-200 dark:focus:ring-gray-700"
+          aria-label="Toggle Dark Mode"
         >
-          <source src="https://cdn.pixabay.com/video/2024/05/27/211932_large.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        <div className="absolute inset-0 bg-black/60" />
+          {isDark ? (
+            <Sun className="text-gray-400 hover:text-yellow-400 transition-colors" size={24} />
+          ) : (
+            <Moon className="text-gray-600 hover:text-purple-600 transition-colors" size={24} />
+          )}
+        </button>
+        <button type="button" className="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 transition-all shadow-lg shadow-blue-500/30 flex items-center gap-2">
+          <Download size={18} />
+          Download
+        </button>
       </div>
-      <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-primary-foreground">
-        <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-          Welcome to OneGPT
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-primary-foreground/80 md:text-xl">
-          The next generation of AI-powered development tools, right on your desktop.
-        </p>
-        <Button size="lg" className="mt-8" asChild>
-          <Link href="#downloads">Get Started</Link>
-        </Button>
-      </div>
-    </section>
-  );
-}
+    </div>
+  </nav>
+);
 
-function ImageSlideshow() {
-  const screenshots = PlaceHolderImages.filter(img => img.id.startsWith('screenshot'));
+const HeroVideo = () => {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
+  useEffect(() => {
+    // Autoplay on mount
+    const video = videoRef.current;
+    if(video) {
+      video.play().then(() => {
+        setIsPlaying(true);
+      }).catch(error => {
+        console.error("Autoplay was prevented:", error);
+        setIsPlaying(false);
+      });
+    }
+  }, []);
+
   return (
-    <section className="w-full bg-secondary py-12 md:py-24 lg:py-32">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl">
-            Explore the Features
-          </h2>
-          <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-            A glimpse into the powerful and intuitive interface of OneGPT.
-          </p>
-        </div>
-        <div className="mx-auto max-w-6xl pt-12">
-          <Carousel
-            opts={{ align: 'start', loop: true }}
-            className="w-full"
+    <section className="pt-32 pb-16 px-4 mx-auto max-w-screen-xl text-center lg:pt-40 lg:px-12">
+      <h1 className="mb-4 text-4xl font-extrabold tracking-tight leading-none text-slate-900 md:text-5xl lg:text-6xl dark:text-white animate-slide-up">
+        Intelligence, <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Reimagined.</span>
+      </h1>
+      <p className="mb-8 text-lg font-normal text-gray-500 lg:text-xl sm:px-16 xl:px-48 dark:text-gray-400 animate-slide-up" style={{ animationDelay: '0.1s' }}>
+        OneGPT brings the power of next-generation neural networks directly to your workflow. Seamless, fast, and infinitely scalable.
+      </p>
+      
+      {/* Video Container */}
+      <div className="relative mt-12 mx-auto w-full max-w-4xl rounded-xl overflow-hidden shadow-2xl shadow-blue-500/20 border border-gray-200 dark:border-gray-700 group animate-fade-in" style={{ animationDelay: '0.3s' }}>
+        <div className="aspect-video relative bg-black">
+          <video 
+            ref={videoRef}
+            className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+            poster="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop"
+            playsInline
+            loop
+            muted
+            onClick={togglePlay}
           >
-            <CarouselContent>
-              {screenshots.map((image) => (
-                <CarouselItem key={image.id} className="md:basis-1/2 lg:basis-1/3">
-                  <div className="p-1">
-                    <div className="aspect-video overflow-hidden rounded-lg border">
-                      <Image
-                        src={image.imageUrl}
-                        alt={image.description}
-                        width={1200}
-                        height={800}
-                        data-ai-hint={image.imageHint}
-                        className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
-                      />
-                    </div>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="ml-12" />
-            <CarouselNext className="mr-12" />
-          </Carousel>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function DownloadList() {
-  return (
-    <section id="downloads" className="w-full py-12 md:py-24 lg:py-32">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl">
-            Downloads & Release Notes
-          </h2>
-          <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-            Download the latest version of OneGPT for Windows and see what's new.
-          </p>
-        </div>
-        <div className="mx-auto mt-12 max-w-4xl">
-          <div className="rounded-lg border bg-card text-card-foreground">
-            <Accordion type="single" collapsible className="w-full">
-              {downloads.map((download, index) => (
-                <AccordionItem value={`item-${index}`} key={index}>
-                  <div className="flex items-center p-4">
-                    <div className="flex-1">
-                      <div className="font-semibold">Version {download.version}</div>
-                      <div className="text-sm text-muted-foreground">Released on {download.date}</div>
-                    </div>
-                    <Button asChild className="mx-4">
-                      <a href={download.link} download>
-                        <Download className="mr-2 h-4 w-4" />
-                        Download .exe
-                      </a>
-                    </Button>
-                    <AccordionTrigger className="w-auto p-2" />
-                  </div>
-                  <AccordionContent className="px-4 pb-4">
-                    <div className="border-t pt-4">
-                        <p className="mb-4 text-muted-foreground">{download.description}</p>
-                        <h4 className="mb-2 font-semibold">Release Notes:</h4>
-                        <ul className="space-y-2">
-                            {download.notes.map((note, noteIndex) => (
-                                <li key={noteIndex} className="flex items-start">
-                                    <note.icon className="mr-2 mt-1 h-4 w-4 shrink-0 text-primary" />
-                                    <span>{note.text}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-stars-in-space-1610-large.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          
+          {/* Play Button Overlay */}
+          {!isPlaying && (
+            <div 
+              className="absolute inset-0 flex items-center justify-center bg-black/30 cursor-pointer group-hover:bg-black/10 transition-all z-10"
+              onClick={togglePlay}
+            >
+              <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30 transition-transform transform group-hover:scale-110">
+                <Play className="text-white ml-1" size={40} />
+              </div>
+            </div>
+          )}
+          
+          {/* Controls Bar Overlay */}
+          <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-between items-center z-20">
+            <span className="text-white text-sm font-medium">OneGPT Demo</span>
+            <button onClick={togglePlay} className="text-white hover:text-blue-400 focus:outline-none">
+              {isPlaying ? <Pause size={20} /> : <Play size={20} />}
+            </button>
           </div>
         </div>
       </div>
     </section>
   );
-}
+};
 
-function Footer() {
+const ImageSlider = () => {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  
+  const slides = [
+    {
+      title: "Advanced Reasoning",
+      desc: "Solve complex problems with chain-of-thought processing.",
+      img: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      title: "Creative Synthesis",
+      desc: "Generate art, code, and prose in milliseconds.",
+      img: "https://images.unsplash.com/photo-1614728853913-1e22ba61d52b?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      title: "Global Connectivity",
+      desc: "Instant translation and cultural adaptation across 50+ languages.",
+      img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      title: "Secure Enterprise",
+      desc: "Bank-grade encryption for all your data pipelines.",
+      img: "https://images.unsplash.com/photo-1558494949-ef2a0152e831?q=80&w=800&auto=format&fit=crop"
+    },
+    {
+      title: "Real-time Analytics",
+      desc: "Monitor AI performance with granular dashboards.",
+      img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
+    }
+  ];
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollContainerRef.current) {
+      const scrollAmount = 350; // Width of card + margin
+      const currentScroll = scrollContainerRef.current.scrollLeft;
+      scrollContainerRef.current.scrollTo({
+        left: direction === 'left' ? currentScroll - scrollAmount : currentScroll + scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   return (
-    <footer className="border-t">
-      <div className="container flex h-16 items-center justify-center">
-        <p className="text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} OneGPT. All rights reserved.
-        </p>
+    <section className="py-16 bg-gray-50 dark:bg-slate-900/50 border-t border-gray-200 dark:border-gray-800 transition-colors duration-300">
+      <div className="max-w-screen-xl mx-auto px-4">
+        <div className="flex justify-between items-end mb-8">
+          <div>
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Capabilities</h2>
+            <p className="text-gray-500 dark:text-gray-400">Explore what OneGPT can do for you.</p>
+          </div>
+          <div className="flex gap-2">
+            <button 
+              onClick={() => scroll('left')}
+              className="p-2 rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors text-slate-700 dark:text-white focus:outline-none"
+            >
+              <ChevronLeft size={24} />
+            </button>
+            <button 
+              onClick={() => scroll('right')}
+              className="p-2 rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors text-slate-700 dark:text-white focus:outline-none"
+            >
+              <ChevronRight size={24} />
+            </button>
+          </div>
+        </div>
+
+        {/* Slider Container */}
+        <div 
+          ref={scrollContainerRef}
+          className="flex overflow-x-auto gap-6 pb-8 no-scrollbar snap-x snap-mandatory"
+        >
+          {slides.map((slide, index) => (
+            <div 
+              key={index} 
+              className="min-w-[300px] md:min-w-[350px] bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:transform hover:-translate-y-1 transition-all duration-300 snap-center flex-shrink-0"
+            >
+              <div className="h-48 overflow-hidden">
+                <img 
+                  src={slide.img} 
+                  alt={slide.title} 
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold mb-2 text-slate-900 dark:text-white flex items-center gap-2">
+                  {slide.title}
+                  <ArrowUpRight size={16} className="text-blue-500" />
+                </h3>
+                <p className="text-gray-600 dark:text-gray-400 text-sm">
+                  {slide.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-    </footer>
+    </section>
+  );
+};
+
+const DownloadSection = () => {
+  return (
+    <section className="py-20 bg-white dark:bg-slate-900 transition-colors duration-300">
+      <div className="max-w-screen-xl mx-auto px-4">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
+            Get OneGPT Everywhere
+          </h2>
+          <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
+            Experience the power of AI on your desktop workstation.
+          </p>
+        </div>
+
+        <div className="flex justify-center max-w-4xl mx-auto">
+          {/* Desktop Card */}
+          <div className="w-full max-w-lg bg-gray-50 dark:bg-slate-800/50 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 flex flex-col items-center text-center hover:border-blue-500 dark:hover:border-blue-500 transition-all duration-300 group">
+            <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <Monitor className="text-blue-600 dark:text-blue-400" size={32} />
+            </div>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">For Desktop</h3>
+            <p className="text-gray-500 dark:text-gray-400 mb-8">
+              Native performance for macOS, Windows, and Linux.
+            </p>
+            <button className="flex items-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-xl font-bold hover:opacity-90 transition-opacity w-full justify-center">
+              <Download size={20} />
+              Download for Desktop
+            </button>
+            <div className="mt-4 flex gap-4 text-sm text-gray-500 dark:text-gray-500">
+              <span>macOS</span>
+              <span>•</span>
+              <span>Windows 11</span>
+              <span>•</span>
+              <span>Linux</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const ReleaseNotes = () => {
+  const updates = [
+    {
+      version: "v2.4.0",
+      date: "Oct 24, 2023",
+      type: "Feature Drop",
+      features: [
+        "Added multimodal image analysis support",
+        "New 'Darker than Black' OLED theme",
+        "Reduced latency by 40% on edge devices"
+      ]
+    },
+    {
+      version: "v2.3.1",
+      date: "Sep 12, 2023",
+      type: "Patch",
+      features: [
+        "Fixed login persistence issues on Safari",
+        "Improved memory management for long conversations"
+      ]
+    },
+    {
+      version: "v2.3.0",
+      date: "Aug 30, 2023",
+      type: "Major Update",
+      features: [
+        "Introduced Plugins Marketplace",
+        "Real-time code execution environment",
+        "Enterprise SSO integration"
+      ]
+    }
+  ];
+
+  return (
+    <section className="py-20 bg-gray-50 dark:bg-slate-900/50 border-t border-gray-200 dark:border-gray-800 transition-colors duration-300">
+      <div className="max-w-screen-xl mx-auto px-4">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-4">
+          <div>
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+              <Terminal className="text-blue-600 dark:text-blue-400" />
+              Latest Updates
+            </h2>
+            <p className="text-gray-500 dark:text-gray-400 mt-2">
+              We're constantly improving. Here's what's new.
+            </p>
+          </div>
+          <button className="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-2">
+            View full changelog <ArrowUpRight size={16} />
+          </button>
+        </div>
+
+        <div className="space-y-8 max-w-3xl">
+          {updates.map((update, idx) => (
+            <div key={idx} className="relative pl-8 border-l-2 border-gray-200 dark:border-gray-700 pb-8 last:pb-0 last:border-0">
+              {/* Timeline Dot */}
+              <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-500 border-4 border-white dark:border-slate-900 box-content"></div>
+              
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-3">
+                <span className="bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-bold px-2 py-1 rounded">
+                  {update.version}
+                </span>
+                <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+                  <Calendar size={14} />
+                  {update.date}
+                </div>
+                <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                  {update.type}
+                </span>
+              </div>
+
+              <ul className="space-y-2">
+                {update.features.map((feature, fIdx) => (
+                  <li key={fIdx} className="flex items-start gap-3 text-slate-600 dark:text-gray-300">
+                    <Check size={18} className="text-green-500 mt-0.5 flex-shrink-0" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Footer = () => (
+  <footer className="bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-gray-800 py-12 transition-colors duration-300">
+    <div className="max-w-screen-xl mx-auto px-4 text-center">
+      <div className="flex justify-center items-center gap-2 mb-6 text-2xl font-bold text-slate-900 dark:text-white">
+        <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white text-sm">1</div>
+        OneGPT
+      </div>
+      <p className="text-gray-500 dark:text-gray-400 mb-6 max-w-lg mx-auto">
+        Empowering the next generation of creators and developers with state-of-the-art artificial intelligence.
+      </p>
+      <div className="flex justify-center gap-6 mb-8">
+        {[Twitter, Github, Linkedin, Mail].map((IconComponent, idx) => (
+          <a key={idx} href="#" className="text-gray-400 hover:text-blue-500 transition-colors">
+            <IconComponent size={24} />
+          </a>
+        ))}
+      </div>
+      <span className="text-sm text-gray-500 sm:text-center dark:text-gray-400">
+        © 2023 <a href="#" className="hover:underline">OneGPT™</a>. All Rights Reserved.
+      </span>
+    </div>
+  </footer>
+);
+
+export default function HomePage() {
+  const [isDark, setIsDark] = useState(true);
+
+  // Initialize theme based on preference or system settings
+  useEffect(() => {
+    // Check local storage or system preference could go here
+    const root = window.document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [isDark]);
+
+  const toggleTheme = () => setIsDark(!isDark);
+
+  return (
+    <div className={`min-h-screen flex flex-col bg-white dark:bg-slate-900 text-slate-900 dark:text-white transition-colors duration-300`}>
+      {/* Inject custom styles for animations */}
+      <style>{`
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes slideUp {
+          from { transform: translateY(20px); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-fade-in {
+          animation: fadeIn 0.5s ease-out forwards;
+        }
+        .animate-slide-up {
+          animation: slideUp 0.8s ease-out forwards;
+        }
+      `}</style>
+      
+      <NavBar isDark={isDark} toggleTheme={toggleTheme} />
+      <main className="flex-grow">
+        <HeroVideo />
+        <ImageSlider />
+        <DownloadSection />
+        <ReleaseNotes />
+      </main>
+      <Footer />
+    </div>
   );
 }
