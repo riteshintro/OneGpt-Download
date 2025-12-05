@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "screenshot1",
+      "description": "App screenshot showing the main interface",
+      "imageUrl": "https://images.unsplash.com/photo-1654764450278-17bb78c00eb6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhcHAlMjBpbnRlcmZhY2V8ZW58MHx8fHwxNzY0OTE0MzA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "app interface"
+    },
+    {
+      "id": "screenshot2",
+      "description": "App screenshot highlighting a key feature",
+      "imageUrl": "https://images.unsplash.com/photo-1583916833408-c5a6287c67de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzb2Z0d2FyZSUyMGZlYXR1cmV8ZW58MHx8fHwxNzY0OTE4Njg1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "software feature"
+    },
+    {
+      "id": "screenshot3",
+      "description": "App screenshot in dark mode",
+      "imageUrl": "https://images.unsplash.com/photo-1509023464722-18d996393ca8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkYXJrJTIwbW9kZXxlbnwwfHx8fDE3NjQ5MTg2ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dark mode"
+    },
+    {
+      "id": "screenshot4",
+      "description": "App screenshot showcasing another view",
+      "imageUrl": "https://images.unsplash.com/photo-1743862558324-64de6d680fbb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGFzaGJvYXJkJTIwdWl8ZW58MHx8fHwxNzY0ODQyMDI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dashboard ui"
+    }
+  ]
 }
