@@ -16,7 +16,8 @@ import {
   Monitor,
   Calendar,
   Check,
-  Terminal
+  Terminal,
+  Heart
 } from 'lucide-react';
 
 const NavBar = ({ isDark, toggleTheme }) => (
@@ -40,10 +41,12 @@ const NavBar = ({ isDark, toggleTheme }) => (
             <Moon className="text-gray-600 hover:text-purple-600 transition-colors" size={24} />
           )}
         </button>
-        <button type="button" className="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 transition-all shadow-lg shadow-blue-500/30 flex items-center gap-2">
-          <Download size={18} />
-          Download
-        </button>
+        <a href="/one-gpt-setup.exe" download>
+          <button type="button" className="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 transition-all shadow-lg shadow-blue-500/30 flex items-center gap-2">
+            <Download size={18} />
+            Download
+          </button>
+        </a>
       </div>
     </div>
   </nav>
@@ -250,10 +253,12 @@ const DownloadSection = () => {
             <p className="text-gray-500 dark:text-gray-400 mb-8">
               Native performance for macOS, Windows, and Linux.
             </p>
-            <button className="flex items-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-xl font-bold hover:opacity-90 transition-opacity w-full justify-center">
-              <Download size={20} />
-              Download for Desktop
-            </button>
+            <a href="/one-gpt-setup.exe" download className="w-full">
+              <button className="flex items-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-xl font-bold hover:opacity-90 transition-opacity w-full justify-center">
+                <Download size={20} />
+                Download for Desktop
+              </button>
+            </a>
             <div className="mt-4 flex gap-4 text-sm text-gray-500 dark:text-gray-500">
               <span>macOS</span>
               <span>•</span>
@@ -371,9 +376,9 @@ const Footer = () => (
           </a>
         ))}
       </div>
-      <span className="text-sm text-gray-500 sm:text-center dark:text-gray-400">
-        © 2023 <a href="#" className="hover:underline">OneGPT™</a>. All Rights Reserved.
-      </span>
+      <div className="text-sm text-gray-500 sm:text-center dark:text-gray-400 flex items-center justify-center gap-1.5">
+        Developed with <Heart className="w-4 h-4 text-red-500" /> by Ritesh Maurya.
+      </div>
     </div>
   </footer>
 );
@@ -425,3 +430,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
