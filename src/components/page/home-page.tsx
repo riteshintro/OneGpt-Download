@@ -41,7 +41,7 @@ const NavBar = ({ isDark, toggleTheme }) => (
             <Moon className="text-gray-600 hover:text-purple-600 transition-colors" size={24} />
           )}
         </button>
-        <a href="/one-gpt-setup.exe" download>
+        <a href="/OneGPT Setup 0.2.5.exe" download>
           <button type="button" className="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 transition-all shadow-lg shadow-blue-500/30 flex items-center gap-2">
             <Download size={18} />
             Download
