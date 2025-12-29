@@ -18,7 +18,8 @@ import {
   Calendar,
   Check,
   Terminal,
-  Heart
+  Heart,
+  Video
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -232,9 +233,80 @@ const ImageSlider = () => {
   );
 };
 
+const SecondVideo = () => {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      const handleEnded = () => setIsPlaying(false);
+      video.addEventListener('ended', handleEnded);
+      return () => {
+        video.removeEventListener('ended', handleEnded);
+      };
+    }
+  }, []);
+
+  return (
+    <section className="py-20 bg-white dark:bg-slate-900">
+      <div className="max-w-screen-xl mx-auto px-4 text-center">
+        <div className="mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4 flex items-center justify-center gap-3">
+            <Video className="text-blue-600 dark:text-blue-400" />
+            See It in Action
+          </h2>
+          <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
+            Watch a quick walkthrough of how OneGPT streamlines your creative process.
+          </p>
+        </div>
+        
+        <div className="relative mx-auto w-full max-w-4xl rounded-xl overflow-hidden shadow-2xl shadow-purple-500/20 border border-gray-200 dark:border-gray-700 group">
+          <div className="aspect-video relative bg-black">
+            <video 
+              ref={videoRef}
+              className="w-full h-full object-cover"
+              poster="https://images.unsplash.com/photo-1579546929518-9e396f3a8034?q=80&w=2564&auto=format&fit=crop"
+              playsInline
+              muted
+              onClick={togglePlay}
+            >
+              {/* Replace with your second video source */}
+              <source src="/OneGPT_App_Demo_Video_2.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            
+            {!isPlaying && (
+              <div 
+                className="absolute inset-0 flex items-center justify-center bg-black/40 cursor-pointer group-hover:bg-black/20 transition-all z-10"
+                onClick={togglePlay}
+              >
+                <div className="w-24 h-24 bg-white/10 backdrop-blur-lg rounded-full flex items-center justify-center border-2 border-white/50 transition-transform transform group-hover:scale-110 shadow-lg">
+                  <Play className="text-white ml-2" size={50} />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const DownloadSection = () => {
   return (
-    <section className="py-20 bg-white dark:bg-slate-900 transition-colors duration-300">
+    <section className="py-20 bg-gray-50 dark:bg-slate-900/50 border-t border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
       <div className="max-w-screen-xl mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
@@ -247,7 +319,7 @@ const DownloadSection = () => {
 
         <div className="flex justify-center max-w-4xl mx-auto">
           {/* Desktop Card */}
-          <div className="w-full max-w-lg bg-gray-50 dark:bg-slate-800/50 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 flex flex-col items-center text-center hover:border-blue-500 dark:hover:border-blue-500 transition-all duration-300 group">
+          <div className="w-full max-w-lg bg-white dark:bg-slate-800/80 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 flex flex-col items-center text-center hover:border-blue-500 dark:hover:border-blue-500 transition-all duration-300 group">
             <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Monitor className="text-blue-600 dark:text-blue-400" size={32} />
             </div>
@@ -255,7 +327,7 @@ const DownloadSection = () => {
             <p className="text-gray-500 dark:text-gray-400 mb-8">
               Blazing-fast native performance for macOS, Windows, and Linux.
             </p>
-            <a href="/one-gpt-setup.exe" download className="w-full">
+            <a href="/OneGPT Setup 0.2.5.exe" download className="w-full">
               <button className="flex items-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-xl font-bold hover:opacity-90 transition-opacity w-full justify-center">
                 <Download size={20} />
                 Download for Desktop
@@ -300,7 +372,7 @@ const ReleaseNotes = () => {
   ];
 
   return (
-    <section className="py-20 bg-gray-50 dark:bg-slate-900/50 border-t border-gray-200 dark:border-gray-800 transition-colors duration-300">
+    <section className="py-20 bg-white dark:bg-slate-900 transition-colors duration-300">
       <div className="max-w-screen-xl mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-4">
           <div>
@@ -416,6 +488,7 @@ export default function HomePage() {
       <main className="flex-grow">
         <HeroVideo />
         <ImageSlider />
+        <SecondVideo />
         <DownloadSection />
         <ReleaseNotes />
       </main>
