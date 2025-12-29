@@ -22,7 +22,8 @@ import {
   Video,
   Zap,
   TestTube,
-  Globe
+  Globe,
+  Shield
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -278,9 +279,29 @@ const SecondVideo = () => {
   );
 };
 
+const PrivacySection = () => (
+  <section className="py-20 bg-gray-50 dark:bg-slate-900/50 border-t border-gray-200 dark:border-gray-800">
+    <div className="max-w-screen-xl mx-auto px-4 text-center">
+      <div className="max-w-3xl mx-auto">
+        <div className="flex justify-center mb-6">
+          <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
+            <Shield className="text-green-600 dark:text-green-400" size={32} />
+          </div>
+        </div>
+        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
+          Your Data Stays With You. Period.
+        </h2>
+        <p className="text-lg text-gray-500 dark:text-gray-400">
+          OneGPT acts as a secure pass-through to your favorite AI providers. We never collect, store, or have access to your prompts or the AI-generated responses. Your data is your own.
+        </p>
+      </div>
+    </div>
+  </section>
+);
+
 const DownloadSection = () => {
   return (
-    <section className="py-20 bg-gray-50 dark:bg-slate-900/50 border-t border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+    <section className="py-20 bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
       <div className="max-w-screen-xl mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
@@ -293,7 +314,7 @@ const DownloadSection = () => {
 
         <div className="flex justify-center max-w-4xl mx-auto">
           {/* Desktop Card */}
-          <div className="w-full max-w-lg bg-white dark:bg-slate-800/80 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 flex flex-col items-center text-center hover:border-blue-500 dark:hover:border-blue-500 transition-all duration-300 group">
+          <div className="w-full max-w-lg bg-gray-50 dark:bg-slate-800/80 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 flex flex-col items-center text-center hover:border-blue-500 dark:hover:border-blue-500 transition-all duration-300 group">
             <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Monitor className="text-blue-600 dark:text-blue-400" size={32} />
             </div>
@@ -346,7 +367,7 @@ const ReleaseNotes = () => {
   ];
 
   return (
-    <section className="py-20 bg-white dark:bg-slate-900 transition-colors duration-300">
+    <section className="py-20 bg-gray-50 dark:bg-slate-900/50 transition-colors duration-300">
       <div className="max-w-screen-xl mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-4">
           <div>
@@ -463,6 +484,7 @@ export default function HomePage() {
         <HeroVideo />
         <FeatureGrid />
         <SecondVideo />
+        <PrivacySection />
         <DownloadSection />
         <ReleaseNotes />
       </main>
