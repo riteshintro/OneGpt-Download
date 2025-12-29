@@ -82,10 +82,10 @@ const HeroVideo = () => {
   return (
     <section className="pt-32 pb-16 px-4 mx-auto max-w-screen-xl text-center lg:pt-40 lg:px-12">
       <h1 className="mb-4 text-4xl font-extrabold tracking-tight leading-none text-slate-900 md:text-5xl lg:text-6xl dark:text-white animate-slide-up">
-        Intelligence, <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Reimagined.</span>
+        One Prompt, <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">All The Best AI.</span>
       </h1>
       <p className="mb-8 text-lg font-normal text-gray-500 lg:text-xl sm:px-16 xl:px-48 dark:text-gray-400 animate-slide-up" style={{ animationDelay: '0.1s' }}>
-        Send one prompt to ChatGPT, Gemini, Claude, Perplexity, and Grok simultaneously to get the best results from multiple AI providers.
+        Stop switching tabs. Send your prompt to ChatGPT, Gemini, Claude, and more, all at once. Get the best possible answer, every single time.
       </p>
       
       {/* Video Container */}
@@ -134,28 +134,28 @@ const ImageSlider = () => {
   
   const slides = [
     {
-      title: "Advanced Reasoning",
-      desc: "Solve complex problems with chain-of-thought processing.",
+      title: "Multi-AI Engine",
+      desc: "Harness the power of leading AI models simultaneously for unparalleled results.",
       img: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop"
     },
     {
-      title: "Creative Synthesis",
-      desc: "Generate art, code, and prose in milliseconds.",
+      title: "Side-by-Side Comparison",
+      desc: "Instantly compare responses from different AIs to pick the perfect one.",
       img: "https://images.unsplash.com/photo-1614728853913-1e22ba61d52b?q=80&w=800&auto=format&fit=crop"
     },
     {
-      title: "Global Connectivity",
-      desc: "Instant translation and cultural adaptation across 50+ languages.",
+      title: "Streamlined Workflow",
+      desc: "Save time with a unified interface for all your favorite AI tools.",
       img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop"
     },
     {
-      title: "Secure Enterprise",
-      desc: "Bank-grade encryption for all your data pipelines.",
+      title: "Unified History",
+      desc: "Keep all your conversations in one place, organized and easily searchable.",
       img: "https://images.unsplash.com/photo-1558494949-ef2a0152e831?q=80&w=800&auto=format&fit=crop"
     },
     {
-      title: "Real-time Analytics",
-      desc: "Monitor AI performance with granular dashboards.",
+      title: "Customizable Experience",
+      desc: "Tailor OneGPT to your needs by selecting your preferred AI providers.",
       img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
     }
   ];
@@ -176,8 +176,8 @@ const ImageSlider = () => {
       <div className="max-w-screen-xl mx-auto px-4">
         <div className="flex justify-between items-end mb-8">
           <div>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Capabilities</h2>
-            <p className="text-gray-500 dark:text-gray-400">Explore what OneGPT can do for you.</p>
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Unleash Your Full Potential</h2>
+            <p className="text-gray-500 dark:text-gray-400">OneGPT combines the best AI features into one powerful app.</p>
           </div>
           <div className="flex gap-2">
             <button 
@@ -235,10 +235,10 @@ const DownloadSection = () => {
       <div className="max-w-screen-xl mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
-            Get OneGPT Everywhere
+            AI, Unchained. Get OneGPT Everywhere.
           </h2>
           <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
-            Experience the power of AI on your desktop workstation.
+            Experience the full power of multi-model AI with our native desktop app.
           </p>
         </div>
 
@@ -248,9 +248,9 @@ const DownloadSection = () => {
             <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Monitor className="text-blue-600 dark:text-blue-400" size={32} />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">For Desktop</h3>
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">OneGPT for Desktop</h3>
             <p className="text-gray-500 dark:text-gray-400 mb-8">
-              Native performance for macOS, Windows, and Linux.
+              Blazing-fast native performance for macOS, Windows, and Linux.
             </p>
             <a href="/one-gpt-setup.exe" download className="w-full">
               <button className="flex items-center gap-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-xl font-bold hover:opacity-90 transition-opacity w-full justify-center">
@@ -302,10 +302,10 @@ const ReleaseNotes = () => {
           <div>
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
               <Terminal className="text-blue-600 dark:text-blue-400" />
-              Latest Updates
+              What's New in OneGPT
             </h2>
             <p className="text-gray-500 dark:text-gray-400 mt-2">
-              We're constantly improving. Here's what's new.
+              We're always shipping improvements. Here's the latest.
             </p>
           </div>
           {/* <button className="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-2">
@@ -356,7 +356,7 @@ const Footer = () => (
         OneGPT
       </div>
       <p className="text-gray-500 dark:text-gray-400 mb-6 max-w-lg mx-auto">
-        Empowering the next generation of creators and developers with state-of-the-art artificial intelligence.
+        One Prompt. All AIs. The ultimate tool for creators and developers.
       </p>
       <div className="flex justify-center gap-6 mb-8">
         {[Twitter, Github, Linkedin, Mail].map((IconComponent, idx) => (
