@@ -138,27 +138,42 @@ const ImageSlider = () => {
     {
       title: "Multi-AI Engine",
       desc: "Harness the power of leading AI models simultaneously for unparalleled results.",
-      img: PlaceHolderImages[0],
+      img: {
+        imageUrl: "/multi-ai.png",
+        imageHint: "multiple logos technology"
+      }
     },
     {
       title: "Side-by-Side Comparison",
       desc: "Instantly compare responses from different AIs to pick the perfect one.",
-      img: PlaceHolderImages[1],
+      img: {
+        imageUrl: "/side-by-side.png",
+        imageHint: "comparison chart"
+      }
     },
     {
       title: "Streamlined Workflow",
       desc: "Save time with a unified interface for all your favorite AI tools.",
-      img: PlaceHolderImages[2],
+      img: {
+        imageUrl: "/workflow.png",
+        imageHint: "flow chart"
+      }
     },
     {
       title: "Unified History",
       desc: "Keep all your conversations in one place, organized and easily searchable.",
-      img: PlaceHolderImages[3],
+      img: {
+        imageUrl: "/history.png",
+        imageHint: "archive list"
+      }
     },
     {
       title: "Customizable Experience",
       desc: "Tailor OneGPT to your needs by selecting your preferred AI providers.",
-      img: PlaceHolderImages[0],
+      img: {
+        imageUrl: "/custom.png",
+        imageHint: "settings screen"
+      }
     }
   ];
 
@@ -211,7 +226,8 @@ const ImageSlider = () => {
                 <Image 
                   src={slide.img.imageUrl} 
                   alt={slide.title} 
-                  fill
+                  width={350}
+                  height={192}
                   className="object-cover hover:scale-105 transition-transform duration-500"
                   data-ai-hint={slide.img.imageHint}
                 />
@@ -219,7 +235,6 @@ const ImageSlider = () => {
               <div className="p-6">
                 <h3 className="text-xl font-bold mb-2 text-slate-900 dark:text-white flex items-center gap-2">
                   {slide.title}
-                  <ArrowUpRight size={16} className="text-blue-500" />
                 </h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">
                   {slide.desc}
