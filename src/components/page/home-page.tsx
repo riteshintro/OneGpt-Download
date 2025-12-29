@@ -19,7 +19,10 @@ import {
   Check,
   Terminal,
   Heart,
-  Video
+  Video,
+  Zap,
+  TestTube,
+  Globe
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -131,113 +134,68 @@ const HeroVideo = () => {
   );
 };
 
-const ImageSlider = () => {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  
-  const slides = [
+const FeatureGrid = () => {
+  const features = [
     {
-      title: "Multi-AI Engine",
-      desc: "Harness the power of leading AI models simultaneously for unparalleled results.",
-      img: {
-        imageUrl: "/multi-ai.png",
-        imageHint: "multiple logos technology"
-      }
+      icon: Zap,
+      title: 'Multi-AI Engine',
+      description: 'Harness the power of leading AI models simultaneously for unparalleled results.',
+      image: '/multi-ai.png',
+      imageHint: 'multiple logos technology',
     },
     {
-      title: "Side-by-Side Comparison",
-      desc: "Instantly compare responses from different AIs to pick the perfect one.",
-      img: {
-        imageUrl: "/side-by-side.png",
-        imageHint: "comparison chart"
-      }
+      icon: TestTube,
+      title: 'Side-by-Side Comparison',
+      description: 'Instantly compare responses from different AIs to pick the perfect one.',
+      image: '/side-by-side.png',
+      imageHint: 'comparison chart',
     },
     {
-      title: "Streamlined Workflow",
-      desc: "Save time with a unified interface for all your favorite AI tools.",
-      img: {
-        imageUrl: "/workflow.png",
-        imageHint: "flow chart"
-      }
+      icon: Globe,
+      title: 'Streamlined Workflow',
+      description: 'Save time with a unified interface for all your favorite AI tools.',
+      image: '/workflow.png',
+      imageHint: 'flow chart',
     },
-    {
-      title: "Unified History",
-      desc: "Keep all your conversations in one place, organized and easily searchable.",
-      img: {
-        imageUrl: "/history.png",
-        imageHint: "archive list"
-      }
-    },
-    {
-      title: "Customizable Experience",
-      desc: "Tailor OneGPT to your needs by selecting your preferred AI providers.",
-      img: {
-        imageUrl: "/custom.png",
-        imageHint: "settings screen"
-      }
-    }
   ];
 
-  const scroll = (direction: 'left' | 'right') => {
-    if (scrollContainerRef.current) {
-      const scrollAmount = 350; // Width of card + margin
-      const currentScroll = scrollContainerRef.current.scrollLeft;
-      scrollContainerRef.current.scrollTo({
-        left: direction === 'left' ? currentScroll - scrollAmount : currentScroll + scrollAmount,
-        behavior: 'smooth'
-      });
-    }
-  };
-
   return (
-    <section className="py-16 bg-gray-50 dark:bg-slate-900/50 border-t border-gray-200 dark:border-gray-800 transition-colors duration-300">
+    <section className="py-20 bg-gray-50 dark:bg-slate-900/50 border-t border-b border-gray-200 dark:border-gray-800">
       <div className="max-w-screen-xl mx-auto px-4">
-        <div className="flex justify-between items-end mb-8">
-          <div>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Unleash Your Full Potential</h2>
-            <p className="text-gray-500 dark:text-gray-400">OneGPT combines the best AI features into one powerful app.</p>
-          </div>
-          <div className="flex gap-2">
-            <button 
-              onClick={() => scroll('left')}
-              className="p-2 rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors text-slate-700 dark:text-white focus:outline-none"
-            >
-              <ChevronLeft size={24} />
-            </button>
-            <button 
-              onClick={() => scroll('right')}
-              className="p-2 rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors text-slate-700 dark:text-white focus:outline-none"
-            >
-              <ChevronRight size={24} />
-            </button>
-          </div>
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
+            Unleash Your Full Potential
+          </h2>
+          <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
+            OneGPT combines the best AI features into one powerful, intuitive application.
+          </p>
         </div>
-
-        {/* Slider Container */}
-        <div 
-          ref={scrollContainerRef}
-          className="flex overflow-x-auto gap-6 pb-8 no-scrollbar snap-x snap-mandatory"
-        >
-          {slides.map((slide, index) => (
-            <div 
-              key={index} 
-              className="min-w-[300px] md:min-w-[350px] bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:transform hover:-translate-y-1 transition-all duration-300 snap-center flex-shrink-0"
+        <div className="grid md:grid-cols-3 gap-8">
+          {features.map((feature, index) => (
+            <div
+              key={index}
+              className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
             >
-              <div className="h-48 overflow-hidden relative">
-                <Image 
-                  src={slide.img.imageUrl} 
-                  alt={slide.title} 
-                  width={350}
-                  height={192}
-                  className="object-cover hover:scale-105 transition-transform duration-500"
-                  data-ai-hint={slide.img.imageHint}
+              <div className="relative h-56 overflow-hidden">
+                <Image
+                  src={feature.image}
+                  alt={feature.title}
+                  fill
+                  className="object-cover"
+                  data-ai-hint={feature.imageHint}
                 />
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold mb-2 text-slate-900 dark:text-white flex items-center gap-2">
-                  {slide.title}
-                </h3>
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+                    <feature.icon className="text-blue-600 dark:text-blue-400" size={20} />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                    {feature.title}
+                  </h3>
+                </div>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">
-                  {slide.desc}
+                  {feature.description}
                 </p>
               </div>
             </div>
@@ -247,6 +205,7 @@ const ImageSlider = () => {
     </section>
   );
 };
+
 
 const SecondVideo = () => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -298,7 +257,7 @@ const SecondVideo = () => {
               onClick={togglePlay}
             >
               {/* Replace with your second video source */}
-              <source src="/OneGPT_App_Demo_Video_2.mp4" type="video/mp4" />
+              <source src="/OneGPT_App_Demo_Second.mp4" type="video/mp4" />
               Your browser does not support the video tag.
             </video>
             
@@ -502,7 +461,7 @@ export default function HomePage() {
       <NavBar isDark={isDark} toggleTheme={toggleTheme} />
       <main className="flex-grow">
         <HeroVideo />
-        <ImageSlider />
+        <FeatureGrid />
         <SecondVideo />
         <DownloadSection />
         <ReleaseNotes />
