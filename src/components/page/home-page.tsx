@@ -85,7 +85,7 @@ const HeroVideo = () => {
         Intelligence, <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Reimagined.</span>
       </h1>
       <p className="mb-8 text-lg font-normal text-gray-500 lg:text-xl sm:px-16 xl:px-48 dark:text-gray-400 animate-slide-up" style={{ animationDelay: '0.1s' }}>
-        OneGPT brings the power of next-generation neural networks directly to your workflow. Seamless, fast, and infinitely scalable.
+        Send one prompt to ChatGPT, Gemini, Claude, Perplexity, and Grok simultaneously to get the best results from multiple AI providers.
       </p>
       
       {/* Video Container */}
@@ -293,16 +293,6 @@ const ReleaseNotes = () => {
         "Improved memory management for long conversations"
       ]
     },
-    {
-      version: "v2.3.0",
-      date: "Aug 30, 2023",
-      type: "Major Update",
-      features: [
-        "Introduced Plugins Marketplace",
-        "Real-time code execution environment",
-        "Enterprise SSO integration"
-      ]
-    }
   ];
 
   return (
@@ -318,9 +308,9 @@ const ReleaseNotes = () => {
               We're constantly improving. Here's what's new.
             </p>
           </div>
-          <button className="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-2">
+          {/* <button className="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-2">
             View full changelog <ArrowUpRight size={16} />
-          </button>
+          </button> */}
         </div>
 
         <div className="space-y-8 max-w-3xl">

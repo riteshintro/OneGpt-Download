@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
   title: 'OneGPT Downloads',
-  description: 'Download the latest version of OneGPT.',
+  description: 'Send one prompt to ChatGPT, Gemini, Claude, Perplexity, and Grok simultaneously',
 };
 
 export default function RootLayout({
