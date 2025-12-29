@@ -24,8 +24,8 @@ import {
 const NavBar = ({ isDark, toggleTheme }) => (
   <nav className="fixed w-full z-50 top-0 start-0 border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md transition-colors duration-300">
     <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-      <a href="#" className="flex items-center space-x-3 rtl:space-x-reverse">
-        <Image src="/icon.ico" alt="OneGPT Logo" width={40} height={40} className="rounded-lg shadow-lg shadow-blue-500/30" />
+      <a href="#" className="flex items-center space-x-2 rtl:space-x-reverse">
+        <Image src="/icon.ico" alt="OneGPT Logo" width={40} height={40}  />
         <span className="self-center text-2xl font-semibold whitespace-nowrap text-slate-900 dark:text-white tracking-tight">OneGPT</span>
       </a>
       <div className="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse items-center gap-4">
@@ -362,7 +362,7 @@ const Footer = () => (
   <footer className="bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-gray-800 py-12 transition-colors duration-300">
     <div className="max-w-screen-xl mx-auto px-4 text-center">
       <div className="flex justify-center items-center gap-2 mb-6 text-2xl font-bold text-slate-900 dark:text-white">
-        <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white text-sm">1</div>
+        <Image src="/icon.ico" alt="OneGPT Logo" width={32} height={32} />
         OneGPT
       </div>
       <p className="text-gray-500 dark:text-gray-400 mb-6 max-w-lg mx-auto">
