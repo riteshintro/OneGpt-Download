@@ -275,24 +275,34 @@ const DownloadSection = () => {
 const ReleaseNotes = () => {
   const updates = [
     {
-      version: "v2.4.0",
-      date: "Oct 24, 2023",
-      type: "Feature Drop",
+      version: "v3.1.0",
+      date: "Jan 15, 2025",
+      type: "Major Release",
       features: [
-        "Added multimodal image analysis support",
-        "New 'Darker than Black' OLED theme",
-        "Reduced latency by 40% on edge devices"
+        "Introduced 'AI Agents' for autonomous task handling",
+        "Offline Mode: Access key models and history without an internet connection",
+        "Native OS integrations for system-wide prompting (e.g., Spotlight for AI)"
       ]
     },
     {
-      version: "v2.3.1",
-      date: "Sep 12, 2023",
+      version: "v3.0.2",
+      date: "Dec 05, 2024",
       type: "Patch",
       features: [
-        "Fixed login persistence issues on Safari",
-        "Improved memory management for long conversations"
+        "Enhanced security with end-to-end encryption for all models",
+        "Improved startup time by 30% on all platforms"
       ]
     },
+    {
+      version: "v3.0.0",
+      date: "Nov 20, 2024",
+      type: "Feature Drop",
+      features: [
+        "Redesigned user interface with customizable layouts",
+        "Added support for local, self-hosted language models",
+        "Workspace collaboration features for teams"
+      ]
+    }
   ];
 
   return (
