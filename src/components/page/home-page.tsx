@@ -20,6 +20,7 @@ import {
   Terminal,
   Heart
 } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const NavBar = ({ isDark, toggleTheme }) => (
   <nav className="fixed w-full z-50 top-0 start-0 border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md transition-colors duration-300">
@@ -100,7 +101,7 @@ const HeroVideo = () => {
             muted
             onClick={togglePlay}
           >
-            <source src="https://assets.mixkit.co/videos/preview/mixkit-stars-in-space-1610-large.mp4" type="video/mp4" />
+            <source src="/OneGPT_App_Demo_Video.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
           
@@ -136,27 +137,27 @@ const ImageSlider = () => {
     {
       title: "Multi-AI Engine",
       desc: "Harness the power of leading AI models simultaneously for unparalleled results.",
-      img: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&auto=format&fit=crop"
+      img: PlaceHolderImages[0],
     },
     {
       title: "Side-by-Side Comparison",
       desc: "Instantly compare responses from different AIs to pick the perfect one.",
-      img: "https://images.unsplash.com/photo-1614728853913-1e22ba61d52b?q=80&w=800&auto=format&fit=crop"
+      img: PlaceHolderImages[1],
     },
     {
       title: "Streamlined Workflow",
       desc: "Save time with a unified interface for all your favorite AI tools.",
-      img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop"
+      img: PlaceHolderImages[2],
     },
     {
       title: "Unified History",
       desc: "Keep all your conversations in one place, organized and easily searchable.",
-      img: "https://images.unsplash.com/photo-1558494949-ef2a0152e831?q=80&w=800&auto=format&fit=crop"
+      img: PlaceHolderImages[3],
     },
     {
       title: "Customizable Experience",
       desc: "Tailor OneGPT to your needs by selecting your preferred AI providers.",
-      img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
+      img: PlaceHolderImages[0],
     }
   ];
 
@@ -205,11 +206,13 @@ const ImageSlider = () => {
               key={index} 
               className="min-w-[300px] md:min-w-[350px] bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 hover:transform hover:-translate-y-1 transition-all duration-300 snap-center flex-shrink-0"
             >
-              <div className="h-48 overflow-hidden">
-                <img 
-                  src={slide.img} 
+              <div className="h-48 overflow-hidden relative">
+                <Image 
+                  src={slide.img.imageUrl} 
                   alt={slide.title} 
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  fill
+                  className="object-cover hover:scale-105 transition-transform duration-500"
+                  data-ai-hint={slide.img.imageHint}
                 />
               </div>
               <div className="p-6">
@@ -275,17 +278,18 @@ const DownloadSection = () => {
 const ReleaseNotes = () => {
   const updates = [
     {
-      version: "v3.1.0",
+      version: "v1.0.0",
       date: "Jan 15, 2025",
       type: "Major Release",
       features: [
+        "Redesigned user interface with customizable layouts",
         "Introduced 'AI Agents' for autonomous task handling",
         "Offline Mode: Access key models and history without an internet connection",
         "Native OS integrations for system-wide prompting (e.g., Spotlight for AI)"
       ]
     },
     {
-      version: "v3.0.2",
+      version: "v1.0.0",
       date: "Dec 05, 2024",
       type: "Patch",
       features: [
@@ -293,16 +297,6 @@ const ReleaseNotes = () => {
         "Improved startup time by 30% on all platforms"
       ]
     },
-    {
-      version: "v3.0.0",
-      date: "Nov 20, 2024",
-      type: "Feature Drop",
-      features: [
-        "Redesigned user interface with customizable layouts",
-        "Added support for local, self-hosted language models",
-        "Workspace collaboration features for teams"
-      ]
-    }
   ];
 
   return (
