@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'OneGPT Downloads',
+  title: 'OneGPT',
   description: 'Send one prompt to ChatGPT, Gemini, Claude, Perplexity, and Grok simultaneously',
 };
 
